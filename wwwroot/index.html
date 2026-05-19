@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Do it 🗓️</title>
+    <link rel="stylesheet" href="./css/styles.css">
+    <script src="./js/script.js" defer></script>
+</head>
+<body>
+
+<div class="container">
+    <h1>📋✔️AI-менеджер завдань</h1>
+
+    <div class="switch-bar">
+        <button id="btnTasks" class="active" onclick="showTasks()">📋 Завдання</button>
+        <button id="btnTrash" onclick="showTrash()">🗑 Корзина</button>
+    </div>
+
+    <div id="controls">
+        <div class="switch-bar">
+            <button onclick="setFilter('all')" class="active" id="filterAll">Всі</button>
+            <button onclick="setFilter('active')" id="filterActive">Активні</button>
+            <button onclick="setFilter('completed')" id="filterCompleted">Виконані</button>
+        </div>
+
+        <div class="top-bar">
+            <div class="input-row">
+                <input id="title" placeholder="Назва завдання">
+                <button onclick="addTask()">Додати</button>
+            </div>
+            <textarea id="description" placeholder="Опис завдання"></textarea>
+        </div>
+    </div>
+    
+
+    <div id="tasksView">
+        <ul id="tasks"></ul>
+    </div>
+    
+    
+    <div class="trash" id="trashView" style="display:none">
+        <h3>🗑 Видалені</h3>
+        <ul id="deleted"></ul>
+    </div>
+</div>
+
+
+<div id="toast" class="toast"></div>
+
+<div id="taskModal" class="modal">
+    <div class="modal-content">
+        <input id="modalTitleInput"></input>
+        <textarea id="modalDescription" placeholder="Опис завдання"></textarea>
+        <textarea id="customPrompt" placeholder="Введіть свій запит до AI (необов'язково)"></textarea>
+
+        <div class="modal-actions">
+            <button onclick="saveTask()">💾 Зберегти</button>
+            <button id="ai-generate" onclick="generateAI()">✨ AI генерація</button>
+            <button onclick="closeModal()">❌ Закрити</button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

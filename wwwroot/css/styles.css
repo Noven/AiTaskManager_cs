@@ -1,0 +1,319 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f172a, #020617);
+    color: white;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    background: #1e293b;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.top-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+}
+
+.input-row input {
+    flex: 1;
+}
+
+.switch-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.switch-bar button {
+    flex: 1;
+    padding: 12px;
+    border-radius: 20px;
+    background: #334155;
+    color: white;
+    font-weight: bold;
+}
+
+.switch-bar button.active {
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    color: black;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+}
+
+textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    resize: vertical;
+    min-height: 100px;
+    margin-top: 10px;
+}
+
+input, textarea {
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 1px solid #334155;
+    color: #e2e8f0;
+    box-shadow: 5px 5px 10px #0a101f, -2px -2px 5px #1e293b; /* Ефект неоморфізму */
+}
+
+input:focus, textarea:focus {
+    border-color: #94a3b8;
+    background: #1e293b;
+}
+
+input::placeholder, textarea::placeholder {
+    color: rgba(255, 255, 255, 0.2);
+    letter-spacing: 1px;
+    font-style: italic;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+    color: black;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+#btnTasks, #btnTrash {
+    background: rgba(30, 41, 59, 0.5);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: inset 0 0 10px rgba(56, 189, 248, 0.1);
+}
+
+#btnTrash {
+    color: #fb7185;
+    border-color: rgba(251, 113, 133, 0.3);
+    box-shadow: inset 0 0 10px rgba(251, 113, 133, 0.1);
+}
+
+#btnTasks:hover {
+    background: #38bdf8;
+    color: #020617;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+    transform: translateY(-2px);
+}
+
+#btnTrash:hover {
+    background: #fb7185;
+    color: #020617;
+    box-shadow: 0 0 20px rgba(251, 113, 133, 0.5);
+    transform: translateY(-2px);
+}
+
+#btnTasks.active, #btnTrash.active {
+    background: linear-gradient(135deg, #fbbf24, #a855f7);
+    color: black;
+    border: none;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #334155;
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: slideUp 0.3s ease;
+}
+
+li:hover {
+    background: #475569;
+}
+
+.completed:hover {
+    background: #22c55e;
+}
+
+.completed {
+    text-decoration: line-through;
+    background: #166534;
+}
+
+.actions button {
+    margin-left: 5px;
+}
+
+.trash li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.trash .btn-group {
+    display: flex;
+    gap: 8px;
+}
+
+.trash {
+    margin-top: 20px;
+    background: #7f1d1d;
+    padding: 15px;
+    border-radius: 12px;
+}
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #0ea5e9;
+    color: black;
+    padding: 12px 20px;
+    border-radius: 10px;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.toast.show {
+    opacity: 1;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes slideUp {
+    from {transform: translateY(10px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+}
+
+.text-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 70%;
+}
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    animation: fadeIn 0.3s ease;
+    max-height: 90%;
+    width: 70%;
+    max-width: 95%;
+    overflow-y: auto;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    border: 1px solid #334155;
+}
+
+.modal-content::-webkit-scrollbar, textarea::-webkit-scrollbar {
+    width: 6px;
+}
+.modal-content::-webkit-scrollbar-thumb, textarea::-webkit-scrollbar-thumb {
+    background: #38bdf8;
+    border-radius: 10px;
+}
+
+.modal-content textarea {
+    width: 100%;
+    min-height: 150px;
+    margin-top: 10px;
+}
+
+.modal-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+modal-actions button {
+    flex: 1;
+}
+
+#modalTitleInput {
+    width: 100%;
+    box-sizing: border-box;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#modalDescription {
+    min-height: 300px;
+    font-size: 13px;
+}
+
+#ai-generate {
+    background: linear-gradient(135deg, #fb7185, #fbbf24);
+}
+
+#customPrompt {
+    min-height: 60px;
+    max-height: 300px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px dashed rgba(56, 189, 248, 0.4); 
+    border-radius: 12px;
+    color: #94a3b8;
+    font-size: 0.9em;
+    transition: all 0.3s ease;
+}
+
+#customPrompt:focus {
+    min-height: 100px;
+    border-style: solid;
+    border-color: #38bdf8;
+    color: white;
+}
